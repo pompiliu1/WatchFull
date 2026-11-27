@@ -1,111 +1,326 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* GENERAL SETTINGS */
+/* Reset default browser spacing and use predictable element sizing. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
+/* Define the global font, background and text colors. */
 body {
-  margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* NAVIGATION */
+/* Style the navigation bar used across all application pages. */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: #1e1e1e;
+    padding: 20px 40px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* Style the WatchFull logo. */
+.navbar .logo {
+    color: #a78bfa;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
+/* Arrange the navigation links in a horizontal row. */
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Style the navigation links. */
+.nav-links a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+/* Change the link color when the user hovers over it. */
+.nav-links a:hover {
+    color: #a78bfa;
+}
+
+/* MAIN CONTENT */
+/* Add spacing around the main content of every page. */
+main {
+    padding: 60px 40px;
+}
+
+/* Style the main page headings. */
+main h1 {
     font-size: 36px;
-    margin: 20px 0;
-  }
+    margin-bottom: 20px;
+    color: #ffffff;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
+
+/* Style paragraphs inside the main content. */
+main p {
+    color: #9ca3af;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* MOVIE COLLECTION */
+/* Give movie collection sections a separate background. */
+main section {
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 30px;
+    max-width: 900px;
+}
+
+/* MOVIE CARDS */
+/* Display movie cards in a responsive grid. */
+#movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* Style each individual movie card. */
+.movie-card {
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #444444;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+/* Add a hover effect to movie cards. */
+.movie-card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+}
+
+/* Highlight movie titles. */
+.movie-card h4 {
+    color: #a78bfa;
     font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+    margin-bottom: 12px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Style movie information. */
+.movie-card p {
+    color: #d1d5db;
+    font-size: 15px;
+    margin-bottom: 8px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* BUTTONS */
+/* Define the appearance of buttons throughout the application. */
+button {
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
+
+/* Darken buttons when the user hovers over them. */
+button:hover {
+    background-color: #6d28d9;
+}
+
+/* FORMS */
+/* Arrange form elements vertically with consistent spacing. */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 450px;
+    margin-top: 25px;
+}
+
+/* Style form labels. */
+form label {
+    color: #d1d5db;
+    font-size: 15px;
+}
+
+/* Style text inputs. */
+form input {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+/* Highlight an input when the user selects it. */
+form input:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+/* RESPONSIVE DESIGN */
+/* Adjust spacing and navigation for smaller screens. */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    main {
+        padding: 30px 20px;
+    }
+
+    main h1 {
+        font-size: 28px;
+    }
+
+    main section {
+        padding: 20px;
+    }
+
+    form {
+        max-width: 100%;
+    }
+}
+
+/* HOME PAGE */
+/* Center the main introduction section on the home page. */
+.hero-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 60px 40px;
+    text-align: center;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+}
+
+/* Make the main heading stand out. */
+.hero-section h1 {
+    font-size: 42px;
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+
+/* Limit paragraph width for better readability. */
+.hero-section p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+/* Arrange the two navigation buttons next to each other. */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Style the navigation links as buttons. */
+.hero-buttons a {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+/* Primary button uses the main purple color. */
+.primary-button {
+    background-color: #7c3aed;
+    color: #ffffff;
+}
+
+/* Darken the primary button on hover. */
+.primary-button:hover {
+    background-color: #6d28d9;
+}
+
+/* Give the secondary button the same purple background as the primary button. */
+.secondary-button {
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: 1px solid #7c3aed;
+}
+
+/* Darken the button when the user hovers over it. */
+.secondary-button:hover {
+    background-color: #6d28d9;
+}
+
+/* Adjust the home page layout for smaller screens. */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 20px;
+        margin: 20px auto;
+    }
+
+    .hero-section h1 {
+        font-size: 30px;
+    }
+}
+
+/* MOVIE RATING AND REVIEW */
+/* Arrange rating and review elements vertically. */
+.movie-card label {
+    display: block;
+    color: #d1d5db;
+    font-size: 14px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+/* Style the rating dropdown and review text area. */
+.movie-card select,
+.movie-card textarea {
+    width: 100%;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+/* Highlight the selected input when the user interacts with it. */
+.movie-card select:focus,
+.movie-card textarea:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+/* Give the review area enough space for a short text. */
+.movie-card textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Add spacing above the save button. */
+.movie-card button {
+    margin-top: 18px;
+    width: 100%;
+}
+
+/* Separate movie information from the rating section. */
+.movie-card h4 {
+    margin-bottom: 15px;
+}
+
