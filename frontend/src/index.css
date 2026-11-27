@@ -323,4 +323,35 @@ form input:focus {
 .movie-card h4 {
     margin-bottom: 15px;
 }
+/* MOVIE SORTING */
+/* Style the sorting label. */
+.movies-page > label {
+    display: inline-block;
+    color: #d1d5db;
+    font-size: 15px;
+    margin-right: 12px;
+}
 
+/* Style the sorting dropdown. */
+.movies-page > select {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+/* Highlight the dropdown when selected. */
+.movies-page > select:focus {
+    outline: none;
+    border-color: #a78bfa;
+}
+
+/* Style the available sorting options. */
+.movies-page > select option {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}

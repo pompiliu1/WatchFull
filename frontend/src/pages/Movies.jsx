@@ -9,15 +9,48 @@ function Movies() {
     // Get movies and the functions used to update them.
     const { movies, markAsWatched, updateMovie } = useMovies()
 
+    // Store the selected sorting option.
+    const [sortBy, setSortBy] = useState('default')
+
     // Store the rating and review entered for each movie.
     const [ratings, setRatings] = useState({})
     const [reviews, setReviews] = useState({})
+
+        // Create a separate sorted copy of the movie collection.
+    const sortedMovies = [...movies].sort((a, b) => {
+
+        // Sort movies by rating, from highest to lowest.
+        if (sortBy === 'rating') {
+            return (b.rating || 0) - (a.rating || 0)
+        }
+
+        // Sort movies by date added, from newest to oldest.
+        if (sortBy === 'date') {
+            return new Date(b.dateAdded) - new Date(a.dateAdded)
+        }
+
+        // Keep the original order when no sorting option is selected.
+        return 0
+    })
 
     return (
         <main className="movies-page">
 
             {/* Page heading identifies the collection. */}
             <h1>My Movies</h1>
+
+            {/* Allow users to choose how movies are sorted. */}
+            <label htmlFor="sort-movies">Sort movies by:</label>
+
+            <select
+                id="sort-movies"
+                value={sortBy}
+                onChange={event => setSortBy(event.target.value)}
+            >
+                <option value="default">Default</option>
+                <option value="rating">Highest Rating</option>
+                <option value="date">Newest First</option>
+            </select>
 
             {/* Display a message if the collection is empty. */}
             {movies.length === 0 ? (
@@ -26,8 +59,9 @@ function Movies() {
 
                 /* Display all saved movies as individual cards. */
                 <div id="movie-list">
-                    {movies.map(movie => (
-                        <div className="movie-card" key={movie.id}>
+                    {/* Display movies using the selected sorting order. */}
+                            {sortedMovies.map(movie => (
+                            <div className="movie-card" key={movie.id}>
 
                             {/* Display the movie information. */}
                             <h4>{movie.title}</h4>
