@@ -1,0 +1,9 @@
+# Ignore environment files containing credentials
+.env
+.env.*
+
+# Ignore installed Node.js dependencies
+node_modules/
+
+# Ignore generated production builds
+dist/

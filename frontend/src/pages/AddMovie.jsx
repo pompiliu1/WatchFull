@@ -1,5 +1,8 @@
 
+// Import React state management.
 import { useState } from 'react'
+
+// Import the shared movie management functions.
 import { useMovies } from '../context/MovieContext'
 
 // AddMovie allows users to add new movies to their collection.
@@ -8,11 +11,12 @@ function AddMovie() {
     // Get the addMovie function from the shared movie context.
     const { addMovie } = useMovies()
 
-    // Store the confirmation message displayed after adding a movie.
+    // Store success and error messages displayed to the user.
     const [successMessage, setSuccessMessage] = useState('')
+    const [errorMessage, setErrorMessage] = useState('')
 
-    // Handle the form submission.
-    function handleSubmit(event) {
+    // Handle the form submission asynchronously.
+    async function handleSubmit(event) {
 
         // Prevent the browser from refreshing the page.
         event.preventDefault()
@@ -24,31 +28,35 @@ function AddMovie() {
         const year = Number(formData.get('movie-year'))
         const genre = formData.get('movie-genre').trim()
 
-        // Create a movie object with its initial information.
+        // Create a movie object to send to the backend.
+        // SQL Server generates the ID, watched status and date automatically.
         const newMovie = {
-            id: Date.now(),
-            title: title,
-            year: year,
-            genre: genre,
-            watched: false,
-            rating: null,
-            review: '',
-            dateAdded: new Date().toISOString()
+            title,
+            year,
+            genre
         }
 
-        // Add the new movie to the shared collection.
-        addMovie(newMovie)
+        try {
+            // Wait until the backend saves the movie in SQL Server.
+            await addMovie(newMovie)
 
-        // Display a confirmation message.
-        setSuccessMessage('Movie added successfully!')
+            // Display a confirmation message after successful saving.
+            setSuccessMessage('Movie added successfully!')
+            setErrorMessage('')
 
-        // Clear the message after two seconds.
-        setTimeout(() => {
+            // Clear the success message after two seconds.
+            setTimeout(() => {
+                setSuccessMessage('')
+            }, 2000)
+
+            // Reset the form fields.
+            event.target.reset()
+
+        } catch (error) {
+            // Display an error if the backend cannot save the movie.
+            setErrorMessage('Could not add the movie. Please try again.')
             setSuccessMessage('')
-        }, 2000)
-
-        // Reset the form fields.
-        event.target.reset()
+        }
     }
 
     return (
@@ -92,9 +100,13 @@ function AddMovie() {
 
             </form>
 
-            {/* Display the confirmation message after a successful submission. */}
+            {/* Display success or error messages after submission. */}
             <p id="success-message" aria-live="polite">
                 {successMessage}
+            </p>
+
+            <p id="error-message" role="alert">
+                {errorMessage}
             </p>
 
         </main>

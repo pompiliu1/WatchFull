@@ -5,11 +5,16 @@ import { useMovies } from '../context/MovieContext'
 // Watched displays only movies marked as watched.
 function Watched() {
 
-    // Get all movies from the shared context.
-    const { movies } = useMovies()
+    // Get all movies and the loading status from the shared context.
+    const { movies, loading } = useMovies()
 
     // Keep only movies that have been marked as watched.
     const watchedMovies = movies.filter(movie => movie.watched === true)
+
+    // Display a loading message while movies are retrieved.
+    if (loading) {
+        return <main className="watched-page"><p>Loading movies...</p></main>
+    }
 
     return (
         <main className="watched-page">
